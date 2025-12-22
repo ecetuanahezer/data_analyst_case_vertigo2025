@@ -6,8 +6,11 @@ class DataProcessor:
     def __init__(self, data_path):
         self.data_path = data_path
         self.df = None
-    def load_data(self):
-        """Loads all CSV.GZ files from the specified directory into a single DataFrame."""
+    def load_data(self)-> pd.DataFrame:
+        """Loads all CSV.GZ files from the specified directory into a single DataFrame.
+        Returns:
+        - Combined DataFrame containing data from all files.
+        """
         all_files = glob.glob(os.path.join(self.data_path, "*.csv.gz"))
         print(f"Total files found: {len(all_files)}")
         df_list = []
@@ -23,8 +26,11 @@ class DataProcessor:
         
         return self.df
 
-    def preprocess_data(self):
-        """Preprocesses the loaded DataFrame by handling missing values and creating new features."""
+    def preprocess_data(self)-> pd.DataFrame:
+        """Preprocesses the loaded DataFrame by handling missing values and creating new features.
+        Returns:
+        - Preprocessed DataFrame with additional features.
+        """
         if self.df is None:
             raise ValueError("Data not loaded. Please run load_data() first.")
         
@@ -38,9 +44,13 @@ class DataProcessor:
         self.df['avg_session_length'] = self.df['total_session_duration'] / self.df['total_session_count'].replace(0, 1)
         return self.df
 
-    def get_segment_metrics(self, segment_column='engagement_segment'):
+    def get_segment_metrics(self, segment_column: str ='engagement_segment')-> pd.DataFrame:
         """
         Aggregates performance metrics (Win Rate, Revenue, Duration) by segment.
+        Parameters:
+        - segment_column: Column name representing the segment (default is 'engagement_segment').
+        Returns:
+        - DataFrame with aggregated metrics per segment.
         """
         stats = self.df.groupby(segment_column).agg({
             'total_session_duration': 'mean',
