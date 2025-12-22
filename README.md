@@ -50,7 +50,7 @@ Categorized players based on Day 0 activity to identify onboarding success:
 Implemented an unsupervised learning model using `Scikit-Learn` to find natural behavioral clusters.
 * **Features:** Session count, duration, victory/defeat counts, and IAP revenue.
 * **Log Transformation:** Applied `np.log1p` to handle highly skewed monetization data, ensuring meaningful clusters.
-* **Labels:** Clusters were mapped to **ML_Bouncer, ML_Casual, and ML_Hardcore** based on their engagement intensity.
+* **Labels:** Clusters were mapped to **ML_Bouncer, ML_Casual, and ML_Hardcore** based on their engagement intensity "Late Starters" had their first session after Day 0.
 
 ### Segment Performance Analysis
 ![Segment Performance](visuals/ml_segment_performance.png)
@@ -60,7 +60,12 @@ Implemented an unsupervised learning model using `Scikit-Learn` to find natural 
 
 By utilizing **K-Means Clustering** as the primary segmentation engine, the analysis identified distinct behavioral patterns that directly correlate with the game's commercial health.
 
-### 1. The Power of "Loyal" Engagement & The Churn Gap
+### 1. Late Starters: The "Hidden" Potential
+The ML model identified **Late Starters** as a unique high-potential group despite their slow start.
+* **Finding**: Late Starters exhibit an **IAP Revenue (0.159)** that rivals the Hardcore segment, yet they struggle with the **lowest Win Rate (59%)**.
+* **Recommendation**: Tailor the onboarding flow for users who return after a 24h+ break. Making the initial return experience more "forgiving" could maximize the conversion of these valuable late bloomers.
+
+### 2. The Power of "Loyal" Engagement & The Churn Gap
 Comparing early-churn users with loyal players reveals a stark difference in Day 0 performance.
 * **Finding**: Loyal users (10+ days) start their journey with significantly higher intensity. On Day 0, they achieve an average of **4.6 victories** and **1,882s of playtime**, compared to only **2.4 victories** and **974s** for early-churners.
 * **Churn Pattern**: 23% of users churn on Day 0, emphasizing the critical importance of the First-Time User Experience (FTUE).
@@ -68,7 +73,18 @@ Comparing early-churn users with loyal players reveals a stark difference in Day
 
 ### Churn & Player Retention
 ![Churn Distribution](visuals/churn_day_dist.png)
-### 2. "Whale" Resilience and Long-Term Value (LTV)
+
+### 3. Platform-Specific Monetization Strategy
+There is a clear divide in how iOS and Android users contribute to the economy.
+* **Finding**: **iOS** is the premium revenue driver with a **Total ARPU of 0.24**, more than double that of **Android (0.09)**. While iOS dominates IAP, Android users show lower but consistent engagement.
+* **Recommendation**: Optimize "User Acquisition" (UA) budgets toward iOS for high-ROAS (Return on Ad Spend) campaigns. Conversely, utilize Android for high-volume growth and focus on ad-heavy monetization strategies.
+
+### 4. Monetization Balance (Skill over Spending)
+* **Finding**: The correlation between IAP Revenue and Victory Count is notably low at **0.17**.
+* **Insight**: This confirms a healthy game ecosystem where spending money does not guarantee success. The scatter plot shows numerous high-skill players achieving top-tier victory counts without significant spending.
+* **Recommendation**: Continue protecting this balance. Monetization should focus on "Time-Savers," "Cosmetics," or "Convenience" rather than direct power-ups, as the current player base clearly values a skill-based competitive loop.
+
+### 5. "Whale" Resilience and Long-Term Value (LTV)
 The data proves a massive synergy between spending and long-term engagement.
 * **Finding**: **Whales** (Top 5% payers) stay in the game for an average of **260 days** and achieve over **240 victories**, compared to **Non-Payers** who stay for **132 days** with only **5.8 victories**.
 * **Engagement Anchor**: Whales engage in total session durations of **149,482s**, nearly **33x more** than non-payers (4,483s).
@@ -76,20 +92,7 @@ The data proves a massive synergy between spending and long-term engagement.
 
 ### Whale Resilience
 ![Whale vs Non-payers](visuals/whale_vs_nonpayer.png)
-### 3. Platform-Specific Monetization Strategy
-There is a clear divide in how iOS and Android users contribute to the economy.
-* **Finding**: **iOS** is the premium revenue driver with a **Total ARPU of 0.24**, more than double that of **Android (0.09)**. While iOS dominates IAP, Android users show lower but consistent engagement.
-* **Recommendation**: Optimize "User Acquisition" (UA) budgets toward iOS for high-ROAS (Return on Ad Spend) campaigns. Conversely, utilize Android for high-volume growth and focus on ad-heavy monetization strategies.
 
-### 4. Late Starters: The "Hidden" Potential
-The ML model identified **Late Starters** as a unique high-potential group despite their slow start.
-* **Finding**: Late Starters exhibit an **IAP Revenue (0.159)** that rivals the Hardcore segment, yet they struggle with the **lowest Win Rate (59%)**.
-* **Recommendation**: Tailor the onboarding flow for users who return after a 24h+ break. Making the initial return experience more "forgiving" could maximize the conversion of these valuable late bloomers.
-
-### 5. Monetization Balance (Skill over Spending)
-* **Finding**: The correlation between IAP Revenue and Victory Count is notably low at **0.17**.
-* **Insight**: This confirms a healthy game ecosystem where spending money does not guarantee success. The scatter plot shows numerous high-skill players achieving top-tier victory counts without significant spending.
-* **Recommendation**: Continue protecting this balance. Monetization should focus on "Time-Savers," "Cosmetics," or "Convenience" rather than direct power-ups, as the current player base clearly values a skill-based competitive loop.
 
 ---
 
