@@ -90,11 +90,6 @@ The ML model identified **Late Starters** as a unique high-potential group despi
 * **Finding**: The correlation between IAP Revenue and Victory Count is notably low at **0.17**.
 * **Insight**: This confirms a healthy game ecosystem where spending money does not guarantee success. The scatter plot shows numerous high-skill players achieving top-tier victory counts without significant spending.
 * **Recommendation**: Continue protecting this balance. Monetization should focus on "Time-Savers," "Cosmetics," or "Convenience" rather than direct power-ups, as the current player base clearly values a skill-based competitive loop.
----
-
-## Analyst's Reflection
-By utilizing both rule-based and K-Means clustering, I validated that user behavior is too complex for simple thresholds. The ML approach highlighted a distinct group of "Efficiency Spenders" who might have fewer sessions but higher value—a segment that would have been misclassified as "Casual" under traditional rules. This data-driven precision allows for highly targeted marketing spend and product adjustments.
-
 
 ---
 
