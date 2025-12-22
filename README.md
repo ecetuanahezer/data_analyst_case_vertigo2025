@@ -11,6 +11,7 @@ This project presents a data-driven evaluation of a mobile game's performance, f
 - 'main_task1.ipynb': A/B Testing and revenue projections.
 - 'main_task2.ipynb': Exploratory Data Analysis (EDA) and visualization.
 - 'model.py': A/B Test simulation and revenue projection engine.
+- 'visuals/': Contains all charts and analytical plots used in the report.
 
 ---
 
