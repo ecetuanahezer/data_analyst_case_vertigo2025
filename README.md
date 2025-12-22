@@ -24,7 +24,7 @@ In this task, I compared Variant A (Strong Early Retention) and Variant B (Stron
 * **c) Mid-Term Revenue (Day 30): The lead shifts to Variant B as the player base matures. While Variant A wins the first two weeks, Variant B’s superior late-term retention results in higher cumulative revenue by Day 30.**.
 * **d) Impact of a 10-Day Temporary Sale: The sale amplifies Variant B's revenue lead significantly, confirming its high compatibility with monetization events**.
 * **e) New User Source Integration (Day 20): Even with shifted retention formulas for new sources, Variant B maintains the highest total revenue**.
-* **f) Recommended Action: Prioritize Option 1 (Temporary 10-Day Sale). Based on the 180-day long-term revenue projection, the temporary sale is the superior strategic choice over adding a permanent new user source.
+* f) Recommended Action: Prioritize Option 1 (Temporary 10-Day Sale). Based on the 180-day long-term revenue projection, the temporary sale is the superior strategic choice over adding a permanent new user source.
 Increasing the purchase ratio by a 1% absolute margin (on a ~3.1% base) represents a 32% relative increase in conversion.
 Immediate Revenue Buffer: This spike applied to the existing 20,000 daily installs creates a cumulative revenue buffer that is mathematically difficult for a new user source to overcome within the projected timeframe.
 LTV Acceleration: The 180-day model confirms that the "Temporary Sale" scenario yields higher cumulative revenue for both variants compared to the "Permanent New Source" scenario.
